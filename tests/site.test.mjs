@@ -53,7 +53,7 @@ test('index.html: the problem is shown with real, sourced incidents, right after
   // Every incident and the statistic link to a published source.
   const links = [...strip[0].matchAll(/<a href="(https:\/\/[^"]+)" target="_blank" rel="noopener noreferrer">/g)].map((m) => m[1]);
   assert.equal(links.length, 4);
-  for (const host of ['cbsnews.com', 'fortune.com', 'cxtoday.com', 'thestar.com.my']) assert.ok(links.some((l) => l.includes(host)), `no source from ${host}`);
+  for (const host of ['cbsnews.com', 'fortune.com', 'incidentdatabase.ai', 'thestar.com.my']) assert.ok(links.some((l) => l.includes(host)), `no source from ${host}`);
   // No invented money figures: claims stay as reported.
   assert.doesNotMatch(strip[0], /\$\s?\d/);
 });
@@ -97,6 +97,20 @@ test('index.html: never leads with "free"; the beta\'s cost is mentioned once, i
 test('index.html: FAQ answers the first questions, and the NDA is visible from the hero', () => {
   const src = pages['index.html'];
   const faq = src.match(/<section class="faq"[\s\S]*?<\/section>/)[0];
-  for (const q of ['change our code', 'replace our tracing', 'What do you store', 'unreachable', 'NDA']) assert.match(faq, new RegExp(q));
+  for (const q of ['change our code', 'replace our tracing', 'LLM as the judge', 'write these checks ourselves', 'What do you store', 'unreachable', 'NDA']) assert.match(faq, new RegExp(q));
   assert.match(src.slice(0, src.indexOf('class="incidents"')), /mutual NDA/);
+});
+
+test('index.html: no quote is shown until a real person gives one; the founder does not quote herself', () => {
+  const src = pages['index.html'];
+  const visible = src.replace(/<!--[\s\S]*?-->/g, '');
+  assert.doesNotMatch(visible, /<blockquote/);
+  assert.doesNotMatch(visible, /Our agents kept saying/);
+});
+
+test('index.html: the hero leads with checking real data, gating what cannot be undone, and drift', () => {
+  const lede = pages['index.html'].match(/<p class="lede">([\s\S]*?)<\/p>/)[1];
+  assert.match(lede, /real data/);
+  assert.match(lede, /can’t undo/);
+  assert.match(lede, /reliability starts to slide/);
 });

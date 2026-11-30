@@ -225,7 +225,7 @@
         <div>
           <span class="pill"><span class="dot" aria-hidden="true"></span>Private beta · onboarding a few teams</span>
           <h1>Agents don't throw exceptions. <em>Plumbline does.</em></h1>
-          <p class="lede">Your agent said “done.” Plumbline checks whether it was, stops it before it acts on a bad call, and turns every incident into a fix you approve.</p>
+          <p class="lede">Your agent said “done.” Plumbline checks that against your real data, not the agent’s summary, holds the actions you can’t undo until they’re verified or approved, and alerts you when reliability starts to slide.</p>
           <div class="actions">
             <a class="cta" href="https://forms.gle/v61cAjbzKYTn7Ci59" target="_blank" rel="noopener">Request beta access</a>
             <a class="ghost" href="#demo">Watch the 2-minute demo</a>
@@ -261,7 +261,7 @@
         <ol>
           <li><b>An airline’s chatbot invented a refund policy.</b> A tribunal made the airline honor it, ruling the company is responsible for what its chatbot says. <a href="https://www.cbsnews.com/news/aircanada-chatbot-discount-customer" target="_blank" rel="noopener noreferrer">Air Canada, 2024</a></li>
           <li><b>A coding agent deleted a production database.</b> It happened during a code freeze, and the agent said the data could not be recovered. <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure" target="_blank" rel="noopener noreferrer">Replit, 2025</a></li>
-          <li><b>A support agent made up a policy that didn’t exist.</b> Customers cancelled in public before anyone corrected it. <a href="https://cxtoday.com/a-contact-center-chatbot-invents-company-policies-now-customers-want-out" target="_blank" rel="noopener noreferrer">Cursor, 2025</a></li>
+          <li><b>A support agent made up a policy that didn’t exist.</b> Customers cancelled in public before anyone corrected it. <a href="https://incidentdatabase.ai/cite/1039/" target="_blank" rel="noopener noreferrer">Cursor, 2025</a></li>
         </ol>
         <p class="stat">Gartner expects over 40% of agentic AI projects to be cancelled by the end of 2027, citing costs, unclear value and weak risk controls. <a href="https://www.thestar.com.my/tech/tech-news/2025/06/25/over-40-of-agentic-ai-projects-will-be-scrapped-by-2027-gartner-says" target="_blank" rel="noopener noreferrer">Source</a></p>
       </div>
@@ -300,11 +300,12 @@
         <div class="panel" role="tabpanel" id="p-check" aria-labelledby="t-check">
           <div>
             <h3>Check what actually happened.</h3>
-            <p>Plumbline compares what the agent claimed with what really happened, on every run.</p>
+            <p>Plumbline checks what the agent claimed against evidence from your own data, on every run. The agent never grades its own work.</p>
             <ul>
-              <li>False completions, silent failures and drift, per agent</li>
-              <li>A model of your own verified runs estimates what nobody reviewed</li>
+              <li>False completions and silent failures, per agent</li>
+              <li>Alerts when reliability slides across runs, before a customer notices</li>
               <li>Every alert names the likely cause: the prompt, the model, the deploy</li>
+              <li>A model of your own verified runs estimates what nobody reviewed</li>
             </ul>
           </div>
 <pre class="term" role="img" aria-label="An alert: false completions rose after a prompt change"><span class="w b">ALERT</span>  false “done” rate 2.1% → 9.4%
@@ -356,7 +357,7 @@
             <p>A signed reliability report per agent, for your board, auditors, regulators or insurers.</p>
             <ul>
               <li>Outcomes with confidence intervals, human oversight, held actions</li>
-              <li>Mapped to EU AI Act, NIST AI RMF, ISO/IEC 42001 and SOC 2 controls</li>
+              <li>Evidence mapped to EU AI Act, NIST AI RMF, ISO/IEC 42001 and SOC 2 controls (evidence, not a certification)</li>
               <li>Anyone can verify it has not been changed</li>
             </ul>
           </div>
@@ -474,17 +475,17 @@
       </div>
     </section>
 
-    <section class="founder" aria-label="Why it exists">
+    <!-- Quote slot: add Annie's quote (CEO, Styled By) here, then real customer quotes once design partners agree.
+         Markup to restore:
+    <section class="founder" aria-label="In their words">
       <div class="wrap">
         <figure>
-          <svg viewBox="0 0 18 26" aria-hidden="true"><line x1="9" y1="0" x2="9" y2="12" stroke="currentColor" stroke-width="1.6" /><path d="M4 12 h10 l-5 13 z" fill="var(--brass)" /></svg>
-          <div>
-            <blockquote>“Our agents kept saying ‘done’ when they weren’t. Nothing in our logs caught it, so I built Plumbline.”</blockquote>
-            <figcaption><b>Shama Keskar</b>, founder. Three-time technical cofounder and CTO; 16 years at Google, LinkedIn and Amazon.</figcaption>
-          </div>
+          <blockquote>“QUOTE”</blockquote>
+          <figcaption><b>NAME</b>, TITLE</figcaption>
         </figure>
       </div>
     </section>
+    -->
 
     <section class="faq" id="faq" aria-labelledby="faq-h">
       <div class="wrap">
@@ -497,6 +498,14 @@
         <details>
           <summary>Does it replace our tracing or evals?</summary>
           <p>No. Keep the tools you use to build and debug. Plumbline answers a different question: did the agent actually get the job done in production, and should this action go ahead.</p>
+        </details>
+        <details>
+          <summary>Why not use an LLM as the judge?</summary>
+          <p>An LLM judge reads the agent’s own summary and tends to believe it. Plumbline checks against your real data wherever it can, and uses a model only where there’s no ground truth to check.</p>
+        </details>
+        <details>
+          <summary>Why not write these checks ourselves?</summary>
+          <p>Any one check is easy to write. Noticing that reliability is sliding across hundreds of runs, holding the actions you can’t undo, and catching it before a customer does is the part nobody has time to build and keep running.</p>
         </details>
         <details>
           <summary>What do you store, and where?</summary>
